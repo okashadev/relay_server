@@ -20,6 +20,7 @@ import storyRouter from "./routes/storyRoutes.js";
 import profileRouter from "./routes/profileRoutes.js";
 import mediaRouter from "./routes/mediaRoutes.js";
 import e2eeRouter from "./routes/e2eeRoutes.js";
+import { db } from "./config/db.js";
 
 const app: Express = express();
 
@@ -57,6 +58,20 @@ app.use(cookieParser());
 
 app.get("/api/health", (_req, res) => {
   res.status(200).json({ status: "ok" });
+});
+
+app.get("/api/hello-express", (_req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
+app.get("/api/keep-alive/db", async (_req, res) => {
+  try {
+    await db.$queryRaw`SELECT 1`;
+    res.status(200).json({ status: "ok" });
+  } catch (error) {
+    console.error("DB keep-alive failed:", error);
+    res.status(503).json({ status: "error" });
+  }
 });
 
 app.use("/api/auth", authRouter);
