@@ -27,7 +27,7 @@ for (const key of requiredEnv) {
 }
 
 const PORT = Number(process.env.PORT) || 5000;
-const HOST = process.env.IP || "::";
+const HOST = "0.0.0.0";
 // const HOST = "192.168.2.116";
 
 const httpServer = createServer(app);
@@ -41,7 +41,7 @@ httpServer.keepAliveTimeout = 65_000;
 httpServer.headersTimeout = 66_000;
 
 httpServer.listen(PORT, HOST, () => {
-  console.log(`🚀 Relay Backend running on http://[${HOST}]:${PORT}`);
+  console.log(`🚀 Relay Backend running on port ${PORT}`);
 });
 
 // httpServer.listen(PORT, () => {

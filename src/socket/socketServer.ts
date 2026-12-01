@@ -27,7 +27,7 @@ export const initSocketServer = (
 
   io = new Server(httpServer, {
     cors: {
-      origin: process.env.CLIENT_URL || "http://localhost:3000",
+      origin: process.env.CLIENT_URL || "https://relay-seven-lovat.vercel.app",
       methods: ["GET", "POST"],
     },
   });
